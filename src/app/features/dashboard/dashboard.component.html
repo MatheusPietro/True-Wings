@@ -1,0 +1,50 @@
+<main class="map-wrapper">
+  <!-- HUD Superior - Stats -->
+  <div class="hud-top">
+    <div class="stat-card glass-panel">
+      <span class="label">ONLINE PILOTS</span>
+      <span class="value">{{ getTotalPilots() }}</span>
+    </div>
+    <div class="stat-card glass-panel">
+      <span class="label">NETWORK</span>
+      <span class="value success">{{ getNetworkStatus() }}</span>
+    </div>
+  </div>
+
+  <!-- Seletor de Rede -->
+  <div class="network-selector glass-panel">
+    <div class="selector-header">
+      <span class="icon">🌐</span>
+      <span class="title">NETWORK</span>
+    </div>
+    <div class="network-buttons">
+      <button
+        class="network-btn"
+        [class.active]="activeNetwork === 'all'"
+        (click)="selectNetwork('all')">
+        <span class="btn-label">ALL</span>
+      </button>
+      <button
+        class="network-btn vatsim"
+        [class.active]="activeNetwork === 'vatsim'"
+        (click)="selectNetwork('vatsim')">
+        <span class="btn-label">VATSIM</span>
+      </button>
+      <button
+        class="network-btn ivao"
+        [class.active]="activeNetwork === 'ivao'"
+        (click)="selectNetwork('ivao')">
+        <span class="btn-label">IVAO</span>
+      </button>
+      <button
+        class="network-btn truewings"
+        [class.active]="activeNetwork === 'truewings'"
+        (click)="selectNetwork('truewings')">
+        <span class="btn-label">TRUE WINGS</span>
+      </button>
+    </div>
+  </div>
+
+  <div id="map"></div>
+  <div class="map-overlay"></div>
+</main>

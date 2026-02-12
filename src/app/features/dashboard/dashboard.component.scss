@@ -1,0 +1,163 @@
+/* --- ÁREA DO MAPA --- */
+.map-wrapper {
+  flex: 1;
+  position: relative;
+  background: #1f2833;
+  width: 100%;
+  height: 100vh;
+
+  #map {
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+  }
+
+  /* Truque para deixar o mapa escuro (Dark Mode Hack) */
+  ::ng-deep .leaflet-layer,
+  ::ng-deep .leaflet-control-attribution {
+    filter: invert(100%) hue-rotate(180deg) brightness(90%) contrast(90%);
+  }
+
+  .map-overlay {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(11, 12, 16, 0.3); /* Escurece o mapa levemente */
+    pointer-events: none;
+    z-index: 2;
+  }
+}
+
+/* --- HUD SUPERIOR --- */
+.hud-top {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  display: flex;
+  gap: 15px;
+  z-index: 1000;
+
+  .glass-panel {
+    background: rgba(11, 12, 16, 0.6);
+    backdrop-filter: blur(8px);
+    border: 1px solid var(--glass-border);
+    padding: 10px 20px;
+    border-radius: 4px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+
+    .label { font-size: 0.7rem; color: #888; letter-spacing: 1px; }
+    .value { font-size: 1.2rem; font-weight: 700; color: #fff; }
+    .value.success { color: #00ff88; font-size: 0.9rem; }
+  }
+}
+
+/* --- SELETOR DE REDE --- */
+.network-selector {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  background: rgba(11, 12, 16, 0.85);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  padding: 1rem;
+  border-radius: 8px;
+  z-index: 1000;
+  box-shadow: 0 0 30px rgba(0, 229, 255, 0.2);
+
+  .selector-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 0.75rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid rgba(0, 229, 255, 0.2);
+
+    .icon {
+      font-size: 1.2rem;
+      filter: drop-shadow(0 0 5px rgba(0, 229, 255, 0.5));
+    }
+
+    .title {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: #00e5ff;
+      text-shadow: 0 0 10px rgba(0, 229, 255, 0.5);
+    }
+  }
+
+  .network-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    .network-btn {
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 0.6rem 1.2rem;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 600;
+      font-size: 0.85rem;
+      letter-spacing: 1px;
+      color: rgba(255, 255, 255, 0.6);
+      text-align: center;
+      min-width: 140px;
+
+      &:hover {
+        background: rgba(0, 229, 255, 0.1);
+        border-color: rgba(0, 229, 255, 0.3);
+        color: #00e5ff;
+        transform: translateX(5px);
+      }
+
+      &.active {
+        background: linear-gradient(135deg, rgba(0, 229, 255, 0.2), rgba(0, 229, 255, 0.1));
+        border: 2px solid #00e5ff;
+        color: #00e5ff;
+        box-shadow: 0 0 15px rgba(0, 229, 255, 0.4), inset 0 0 10px rgba(0, 229, 255, 0.1);
+        font-weight: 700;
+        transform: translateX(5px);
+      }
+
+      // Cores específicas por rede
+      &.vatsim.active {
+        border-color: #00ff88;
+        color: #00ff88;
+        box-shadow: 0 0 15px rgba(0, 255, 136, 0.4), inset 0 0 10px rgba(0, 255, 136, 0.1);
+      }
+
+      &.ivao.active {
+        border-color: #ff6b00;
+        color: #ff6b00;
+        box-shadow: 0 0 15px rgba(255, 107, 0, 0.4), inset 0 0 10px rgba(255, 107, 0, 0.1);
+      }
+
+      &.truewings.active {
+        border-color: #00e5ff;
+        color: #00e5ff;
+        box-shadow: 0 0 15px rgba(0, 229, 255, 0.4), inset 0 0 10px rgba(0, 229, 255, 0.1);
+      }
+    }
+  }
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+  .network-selector {
+    left: 10px;
+    top: 10px;
+    padding: 0.75rem;
+
+    .network-buttons {
+      .network-btn {
+        padding: 0.5rem 1rem;
+        font-size: 0.75rem;
+        min-width: 120px;
+      }
+    }
+  }
+}

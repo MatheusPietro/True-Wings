@@ -1,0 +1,113 @@
+<div class="login-container">
+  <div class="login-background">
+    <div class="grid-overlay"></div>
+  </div>
+
+  <div class="login-card glass-panel">
+    <div class="logo-section">
+      <img src="TW.png" alt="Logo TW" class="login-logo">
+      <h1>TRUE<span class="highlight">WINGS</span></h1>
+      <p class="subtitle">VIRTUAL AIRLINE</p>
+    </div>
+
+    <!-- Modo Login -->
+    <div *ngIf="isLoginMode" class="form-container">
+      <h2 class="form-title">LOGIN</h2>
+      <form (ngSubmit)="onLogin()">
+        <div class="input-group">
+          <label for="email">E-mail</label>
+          <input
+            type="email"
+            id="email"
+            [(ngModel)]="loginData.email"
+            name="email"
+            placeholder="seu@email.com"
+            required
+          >
+        </div>
+
+        <div class="input-group">
+          <label for="password">Senha</label>
+          <input
+            type="password"
+            id="password"
+            [(ngModel)]="loginData.password"
+            name="password"
+            placeholder="••••••••"
+            required
+          >
+        </div>
+
+        <button type="submit" class="btn-neon">ENTRAR</button>
+      </form>
+
+      <div class="toggle-mode">
+        <p>Não tem uma conta?
+          <span class="link" (click)="toggleMode()">Cadastre-se</span>
+        </p>
+      </div>
+    </div>
+
+    <!-- Modo Cadastro -->
+    <div *ngIf="!isLoginMode" class="form-container">
+      <h2 class="form-title">CADASTRO</h2>
+      <form (ngSubmit)="onSignup()">
+        <div class="input-group">
+          <label for="name">Nome Completo</label>
+          <input
+            type="text"
+            id="name"
+            [(ngModel)]="signupData.name"
+            name="name"
+            placeholder="Seu nome"
+            required
+          >
+        </div>
+
+        <div class="input-group">
+          <label for="signup-email">E-mail</label>
+          <input
+            type="email"
+            id="signup-email"
+            [(ngModel)]="signupData.email"
+            name="email"
+            placeholder="seu@email.com"
+            required
+          >
+        </div>
+
+        <div class="input-group">
+          <label for="signup-password">Senha</label>
+          <input
+            type="password"
+            id="signup-password"
+            [(ngModel)]="signupData.password"
+            name="password"
+            placeholder="••••••••"
+            required
+          >
+        </div>
+
+        <div class="input-group">
+          <label for="confirm-password">Confirmar Senha</label>
+          <input
+            type="password"
+            id="confirm-password"
+            [(ngModel)]="signupData.confirmPassword"
+            name="confirmPassword"
+            placeholder="••••••••"
+            required
+          >
+        </div>
+
+        <button type="submit" class="btn-neon">CADASTRAR</button>
+      </form>
+
+      <div class="toggle-mode">
+        <p>Já tem uma conta?
+          <span class="link" (click)="toggleMode()">Faça login</span>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
