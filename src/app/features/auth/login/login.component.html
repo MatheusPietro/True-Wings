@@ -13,6 +13,11 @@
     <!-- Modo Login -->
     <div *ngIf="isLoginMode" class="form-container">
       <h2 class="form-title">LOGIN</h2>
+
+      <div *ngIf="errorMessage" class="error-message">
+        {{ errorMessage }}
+      </div>
+
       <form (ngSubmit)="onLogin()">
         <div class="input-group">
           <label for="email">E-mail</label>
@@ -23,6 +28,7 @@
             name="email"
             placeholder="seu@email.com"
             required
+            [disabled]="isLoading"
           >
         </div>
 
@@ -35,10 +41,13 @@
             name="password"
             placeholder="••••••••"
             required
+            [disabled]="isLoading"
           >
         </div>
 
-        <button type="submit" class="btn-neon">ENTRAR</button>
+        <button type="submit" class="btn-neon" [disabled]="isLoading">
+          {{ isLoading ? 'LOADING...' : 'ENTRAR' }}
+        </button>
       </form>
 
       <div class="toggle-mode">
@@ -51,6 +60,11 @@
     <!-- Modo Cadastro -->
     <div *ngIf="!isLoginMode" class="form-container">
       <h2 class="form-title">CADASTRO</h2>
+
+      <div *ngIf="errorMessage" class="error-message">
+        {{ errorMessage }}
+      </div>
+
       <form (ngSubmit)="onSignup()">
         <div class="input-group">
           <label for="name">Nome Completo</label>
@@ -61,6 +75,7 @@
             name="name"
             placeholder="Seu nome"
             required
+            [disabled]="isLoading"
           >
         </div>
 
@@ -73,6 +88,7 @@
             name="email"
             placeholder="seu@email.com"
             required
+            [disabled]="isLoading"
           >
         </div>
 
@@ -85,6 +101,7 @@
             name="password"
             placeholder="••••••••"
             required
+            [disabled]="isLoading"
           >
         </div>
 
@@ -97,10 +114,13 @@
             name="confirmPassword"
             placeholder="••••••••"
             required
+            [disabled]="isLoading"
           >
         </div>
 
-        <button type="submit" class="btn-neon">CADASTRAR</button>
+        <button type="submit" class="btn-neon" [disabled]="isLoading">
+          {{ isLoading ? 'LOADING...' : 'CADASTRAR' }}
+        </button>
       </form>
 
       <div class="toggle-mode">

@@ -1,7 +1,8 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { Router } from '@angular/router';
+import { Router, ActivatedRoute } from '@angular/router';
+import { AuthService } from '../../../core/services/auth.service';
 
 @Component({
   selector: 'app-login',
@@ -11,7 +12,13 @@ import { Router } from '@angular/router';
   styleUrls: ['./login.component.scss']
 })
 export class LoginComponent {
+  private authService = inject(AuthService);
+  private router = inject(Router);
+  private route = inject(ActivatedRoute);
+
   isLoginMode = true;
+  isLoading = false;
+  errorMessage = '';
 
   loginData = {
     email: '',
@@ -25,27 +32,50 @@ export class LoginComponent {
     confirmPassword: ''
   };
 
-  constructor(private router: Router) {}
-
-  toggleMode() {
+  toggleMode(): void {
     this.isLoginMode = !this.isLoginMode;
+    this.errorMessage = '';
   }
 
-  onLogin() {
-    console.log('Login:', this.loginData);
-    // Aqui você vai adicionar a lógica de autenticação
-    // Por enquanto, apenas redireciona para a home
-    this.router.navigate(['/']);
+  onLogin(): void {
+    this.isLoading = true;
+    this.errorMessage = '';
+
+    this.authService.login(this.loginData).subscribe({
+      next: () => {
+        const returnUrl = this.route.snapshot.queryParams['returnUrl'] || '/dashboard';
+        this.router.navigate([returnUrl]);
+      },
+      error: () => {
+        this.errorMessage = 'Login failed. Please check your credentials.';
+        this.isLoading = false;
+      },
+      complete: () => {
+        this.isLoading = false;
+      }
+    });
   }
 
-  onSignup() {
+  onSignup(): void {
     if (this.signupData.password !== this.signupData.confirmPassword) {
-      alert('Senhas não coincidem!');
+      this.errorMessage = 'Passwords do not match!';
       return;
     }
-    console.log('Cadastro:', this.signupData);
-    // Aqui você vai adicionar a lógica de cadastro
-    // Por enquanto, apenas redireciona para a home
-    this.router.navigate(['/']);
+
+    this.isLoading = true;
+    this.errorMessage = '';
+
+    this.authService.register(this.signupData).subscribe({
+      next: () => {
+        this.router.navigate(['/dashboard']);
+      },
+      error: () => {
+        this.errorMessage = 'Registration failed. Please try again.';
+        this.isLoading = false;
+      },
+      complete: () => {
+        this.isLoading = false;
+      }
+    });
   }
 }

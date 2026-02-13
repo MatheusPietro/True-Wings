@@ -1,6 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router, RouterModule } from '@angular/router';
+import { AuthService } from './core/services/auth.service';
 
 @Component({
   selector: 'app-root',
@@ -10,9 +11,18 @@ import { Router, RouterModule } from '@angular/router';
   styleUrls: ['./app.component.scss']
 })
 export class AppComponent {
-  constructor(public router: Router) {}
+  authService = inject(AuthService);
+  router = inject(Router);
 
   isLoginPage(): boolean {
     return this.router.url === '/login';
+  }
+
+  logout(): void {
+    this.authService.logout();
+  }
+
+  navigateTo(path: string): void {
+    this.router.navigate([path]);
   }
 }

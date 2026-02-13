@@ -1,7 +1,7 @@
 <div class="app-container">
 
-  <!-- Navbar só aparece se NÃO estiver na página de login -->
-  <nav class="glass-sidebar" *ngIf="!isLoginPage()">
+  <!-- Navbar só aparece se estiver autenticado e NÃO estiver na página de login -->
+  <nav class="glass-sidebar" *ngIf="!isLoginPage() && authService.isAuthenticated()">
     <div class="brand">
       <div class="logo-wrapper">
         <img src="TW.png" alt="Logo TW" class="main-logo">
@@ -13,18 +13,57 @@
     </div>
 
     <ul class="nav-links">
-      <li class="active"><i class="icon">✈</i> Live Operations</li>
-      <li><i class="icon">≡</i> Flight Schedule</li>
-      <li><i class="icon">👤</i> Pilot Center</li>
-      <li><i class="icon">📊</i> Statistics</li>
+      <li
+        [class.active]="router.url === '/dashboard'"
+        (click)="navigateTo('/dashboard')">
+        <i class="icon">✈</i> Live Operations
+      </li>
+      <li
+        [class.active]="router.url === '/flight-schedule'"
+        (click)="navigateTo('/flight-schedule')">
+        <i class="icon">≡</i> Flight Schedule
+      </li>
+      <li
+        [class.active]="router.url === '/pilot-center'"
+        (click)="navigateTo('/pilot-center')">
+        <i class="icon">👤</i> Pilot Center
+      </li>
+      <li
+        [class.active]="router.url === '/pireps'"
+        (click)="navigateTo('/pireps')">
+        <i class="icon">📋</i> My PIREPs
+      </li>
+      <li
+        [class.active]="router.url === '/fleet'"
+        (click)="navigateTo('/fleet')">
+        <i class="icon">🛩</i> Fleet
+      </li>
+      <li
+        [class.active]="router.url === '/ranking'"
+        (click)="navigateTo('/ranking')">
+        <i class="icon">📊</i> Ranking
+      </li>
+      <li
+        [class.active]="router.url === '/acars'"
+        (click)="navigateTo('/acars')">
+        <i class="icon">💻</i> ACARS
+      </li>
+      <li
+        [class.active]="router.url === '/news-events'"
+        (click)="navigateTo('/news-events')">
+        <i class="icon">📰</i> News & Events
+      </li>
     </ul>
 
-    <div class="user-status">
+    <div class="user-status" *ngIf="authService.currentPilot() as pilot">
       <div class="pilot-info">
-        <span class="rank">CMD. MATHEUS</span>
-        <span class="hours">1,240h</span>
+        <div class="pilot-details">
+          <span class="rank">{{ pilot.rank.shortName }}. {{ pilot.name }}</span>
+          <span class="callsign">{{ pilot.callsign }}</span>
+        </div>
+        <span class="hours">{{ pilot.totalHours }}h</span>
       </div>
-      <button class="btn-neon" routerLink="/login">LOGIN</button>
+      <button class="btn-neon" (click)="logout()">LOGOUT</button>
     </div>
   </nav>
 
